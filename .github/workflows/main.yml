@@ -1,0 +1,22 @@
+
+name: Build Zikr Game ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create ZIP file
+        run: zip -r Zikr-Game.zip . -x ".git/*" ".github/*"
+
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zikr-Game
+          path: Zikr-Game.zip
